@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Я люблю Илью ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .container:active {
+            transform: scale(0.95);
+        }
+
+        /* Анимация парения единорога */
+        .unicorn-wrapper {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* SVG Единорог */
+        svg {
+            width: 320px;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+        }
+
+        .hint {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 16px;
+            opacity: 0.85;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* Взлетающие сердечки */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            animation: flyUp 2s ease-out forwards;
+        }
+
+        @keyframes flyUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(1.5) rotate(25deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" onclick="createHearts(event)">
+        <div class="unicorn-wrapper">
+            <!-- Векторный рисунок единорога с табличкой -->
+            <svg viewBox="0 0 400 420" xmlns="http://w3.org">
+                <!-- Грива сзади -->
+                <path d="M130 110 C80 120, 70 180, 100 220 C80 240, 90 280, 130 280 Z" fill="#ff9a9e"/>
+                <path d="M120 130 C70 150, 65 200, 95 240 Z" fill="#a18cd1"/>
+
+                <!-- Уши -->
+                <path d="M150 90 L135 45 L170 75 Z" fill="#ffffff" stroke="#e0e0e0" stroke-width="3"/>
+                <path d="M152 85 L142 55 L165 75 Z" fill="#ffb6c1"/>
+                
+                <path d="M230 90 L245 45 L210 75 Z" fill="#ffffff" stroke="#e0e0e0" stroke-width="3"/>
+                <path d="M228 85 L238 55 L215 75 Z" fill="#ffb6c1"/>
+
+                <!-- Рог -->
+                <polygon points="190,15 175,80 205,80" fill="url(#hornGrad)"/>
+                <defs>
+                    <linearGradient id="hornGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ff8c00;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Тело -->
+                <ellipse cx="190" cy="270" rx="85" ry="95" fill="#ffffff"/>
+
+                <!-- Голова -->
+                <circle cx="190" cy="140" r="65" fill="#ffffff"/>
+                
+                <!-- Челка -->
+                <path d="M155 85 C170 65, 220 70, 235 100 C215 95, 195 105, 185 115 C175 100, 160 100, 155 85 Z" fill="#ff758c"/>
+                <path d="M180 80 C200 65, 230 80, 240 110 C220 100, 200 105, 180 80 Z" fill="#84fab0"/>
+
+                <!-- Глаза -->
+                <circle cx="165" cy="135" r="8" fill="#333333"/> <circle cx="162" cy="132" r="3" fill="#ffffff"/>
+                
+                <circle cx="215" cy="135" r="8" fill="#333333"/>
+                <circle cx="212" cy="132" r="3" fill="#ffffff"/>
+
+                <!-- Румянец -->
+                <ellipse cx="150" cy="150" rx="10" ry="6" fill="#ffb6c1" opacity="0.8"/>
+                <ellipse cx="230" cy="150" rx="10" ry="6" fill="#ffb6c1" opacity="0.8"/>
+
+                <!-- Мордочка и улыбка -->
+                <ellipse cx="190" cy="162" rx="22" ry="15" fill="#fff0f5"/>
+                <path d="M182 162 Q190 170 198 162" stroke="#ff6b81" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                <!-- Ножки снизу -->
+                <rect x="135" y="340" width="30" height="45" rx="15" fill="#ffffff"/>
+                <path d="M135 370 Q150 385 165 370 L165 380 Q150 390 135 380 Z" fill="#ffb6c1"/>
+                
+                <rect x="215" y="340" width="30" height="45" rx="15" fill="#ffffff"/>
+                <path d="M215 370 Q230 385 245 370 L245 380 Q230 390 215 380 Z" fill="#ffb6c1"/>
+
+                <!-- Табличка -->
+                <rect x="65" y="210" width="250" height="95" rx="15" fill="#ffffff" stroke="#ff4757" stroke-width="5"/>
+                
+                <!-- Текст на табличке -->
+                <text x="190" y="266" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ff4757" text-anchor="middle">
+                    Я люблю Илью ❤️
+                </text>
+
+                <!-- Копытца, держащие табличку -->
+                <ellipse cx="75" cy="255" rx="18" ry="14" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+                <ellipse cx="305" cy="255" rx="18" ry="14" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="hint">Нажми на единорога ✨</div>
+    </div>
+
+    <script>
+        function createHearts(event) {
+            const hearts = ['❤️', '💖', '💕', '🦄', '✨', '💘'];
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                // Случайный разброс вокруг клика
+                const offsetX = (Math.random() - 0.5) * 200;
+                const offsetY = (Math.random() - 0.5) * 100;
+                
+                heart.style.left = (event.clientX + offsetX) + 'px';
+                heart.style.top = (event.clientY + offsetY) + 'px';
+                
+                document.body.appendChild(heart);
+                
+                // Удаляем элемент после завершения анимации
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
