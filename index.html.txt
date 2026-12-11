@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебный сайт с единорогами</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a0633 0%, #3a0ca3 50%, #f72585 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            text-align: center;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            z-index: 10;
+            margin: 0 20px 10px;
+            pointer-events: none;
+        }
+
+        p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            z-index: 10;
+            margin: 0 20px 25px;
+            pointer-events: none;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .magic-btn {
+            padding: 15px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 15px rgba(247, 37, 133, 0.6);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.07);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Всплывающее окно для первой картинки */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            animation: popIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 85%;
+            max-height: 85%;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 20px;
+            border: 4px solid #fff;
+            box-shadow: 0 0 35px #f72585;
+            display: block;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: #ff0055;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Вылетающая при клике фотка-пранк */
+        .prank-popup {
+            position: fixed;
+            width: 160px;
+            border-radius: 15px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 25px #00ffff;
+            pointer-events: none;
+            z-index: 50;
+            transform: translate(-50%, -50%) scale(0);
+            animation: prankAnim 1.8s ease-out forwards;
+        }
+
+        /* Вылетающая конфета */
+        .candy {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 55;
+            transform: translate(-50%, -50%);
+            animation: candyJump 1.2s ease-out forwards;
+        }
+
+        /* Пузырьки шипучки */
+        .fizz {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 54;
+            animation: fizzBurst 0.9s ease-out forwards;
+        }
+
+        .unicorn {position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            filter: drop-shadow(0 0 10px rgba(255, 192, 203, 0.8));
+            animation: fly linear forwards;
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 4;
+            animation: fadeOut 1s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes prankAnim {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-15deg); }
+            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(5deg); }
+            80% { opacity: 1; transform: translate(-50%, -60%) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, -80%) scale(0.8); }
+        }
+
+        @keyframes candyJump {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(180deg); }
+            100% { opacity: 0; transform: translate(var(--tx), calc(var(--ty) + 60px)) scale(0.8) rotate(360deg); }
+        }
+
+        @keyframes fizzBurst {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.2); }
+        }
+
+        @keyframes fly {
+            0% { transform: translate(-150px, var(--start-y)) rotate(-10deg) scale(var(--scale)); }
+            25% { transform: translate(25vw, calc(var(--start-y) - 60px)) rotate(10deg) scale(var(--scale)); }
+            50% { transform: translate(55vw, calc(var(--start-y) + 40px)) rotate(-5deg) scale(var(--scale)); }
+            75% { transform: translate(85vw, calc(var(--start-y) - 50px)) rotate(15deg) scale(var(--scale)); }
+            100% { transform: translate(calc(100vw + 150px), var(--end-y)) rotate(0deg) scale(var(--scale)); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Добро пожаловать в мир единорогов! 🦄</h1>
+    <p>Кликни в любое место экрана, чтобы запустить шипучку и пранк!</p>
+
+    <div class="buttons">
+        <button class="magic-btn" id="musicBtn" onclick="toggleMusic()">🎵 Включить музыку</button>
+        <button class="magic-btn" onclick="openPhoto()">📸 Показать фото</button>
+    </div>
+
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+
+    <div class="modal" id="photoModal" onclick="closePhoto(event)">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closePhoto(event)">✕</button>
+            <img src="photo.jpg" alt="Секретное фото">
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.textContent = '⏸ Пауза';
+            } else {
+                music.pause();
+                musicBtn.textContent = '🎵 Включить музыку';
+            }
+        }
+
+        const modal = document.getElementById('photoModal');
+
+        function openPhoto() {
+            modal.classList.add('show');
+        }
+
+        function closePhoto(e) {
+            if (e.target === modal || e.target.classList.contains('close-btn')) {
+                modal.classList.remove('show');
+            }
+        }
+
+        // Эффект конфеты-шипучки и фотки по клику
+        const colors = ['#ff0055', '#ff9900', '#ffff00', '#33ff00', '#00ffff', '#cc00ff'];
+        const candies = ['🍬', '🍭', ' Fizzy! 🍬'];
+
+        function spawnPrankAndCandy(x, y) {
+            // 1. Появляется картинка prank.jpgconst img = document.createElement('img');
+            img.src = 'prank.jpg';
+            img.className = 'prank-popup';
+            img.style.left = `${x}px`;
+            img.style.top = `${y}px`;
+            document.body.appendChild(img);
+            setTimeout(() => img.remove(), 1800);
+
+            // 2. Выпрыгивают конфеты
+            for (let i = 0; i < 3; i++) {
+                const candy = document.createElement('div');
+                candy.className = 'candy';
+                candy.textContent = i % 2 === 0 ? '🍬' : '🍭';
+                candy.style.left = `${x}px`;
+                candy.style.top = `${y}px`;
+                
+                const tx = (Math.random() - 0.5) * 220;
+                const ty = -Math.random() * 140 - 40;
+                candy.style.setProperty('--tx', `${tx}px`);
+                candy.style.setProperty('--ty', `${ty}px`);
+                
+                document.body.appendChild(candy);
+                setTimeout(() => candy.remove(), 1200);
+            }
+
+            // 3. Взрыв пузырьков шипучки
+            for (let i = 0; i < 20; i++) {
+                const fizz = document.createElement('div');
+                fizz.className = 'fizz';
+                const size = Math.random() * 10 + 5;
+                fizz.style.width = `${size}px`;
+                fizz.style.height = `${size}px`;
+                fizz.style.left = `${x}px`;
+                fizz.style.top = `${y}px`;
+                fizz.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                fizz.style.boxShadow = '0 0 8px #fff';
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 150 + 40;
+                fizz.style.setProperty('--fx', `${Math.cos(angle) * dist}px`);
+                fizz.style.setProperty('--fy', `${Math.sin(angle) * dist}px`);
+
+                document.body.appendChild(fizz);
+                setTimeout(() => fizz.remove(), 900);
+            }
+        }
+
+        // Единороги на фоне
+Используйте код с осторожностью.
+function spawnUnicorn(customY = null) {
+const unicorn = document.createElement('div');
+unicorn.className = 'unicorn';
+unicorn.textContent = '🦄';
+const scale = (Math.random() * 1.5 + 0.8).toFixed(2);
+const duration = (Math.random() * 4 + 4).toFixed(2);
+const startY = customY !== null ? ${customY}px : ${Math.random() * 80 + 10}vh;
+const endY = ${Math.random() * 80 + 10}vh;
+unicorn.style.fontSize = '50px';
+unicorn.style.setProperty('--scale', scale);
+unicorn.style.setProperty('--start-y', startY);
+unicorn.style.setProperty('--end-y', endY);
+unicorn.style.animationDuration = ${duration}s;
+document.body.appendChild(unicorn);
+const trailInterval = setInterval(() => {
+const rect = unicorn.getBoundingClientRect();
+if (rect.left > window.innerWidth) {
+clearInterval(trailInterval);
+return;
+}
+createSparkle(rect.left + rect.width / 3, rect.top + rect.height / 2);
+}, 60);
+setTimeout(() => {
+clearInterval(trailInterval);
+unicorn.remove();
+}, duration * 1000);
+}
+function createSparkle(x, y) {
+const sparkle = document.createElement('div');
+sparkle.className = 'sparkle';
+const size = Math.random() * 8 + 4;
+sparkle.style.width = ${size}px;
+sparkle.style.height = ${size}px;
+sparkle.style.left = ${x}px;
+sparkle.style.top = ${y}px;
+sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+document.body.appendChild(sparkle);
+setTimeout(() => sparkle.remove(), 1000);
+}
+setInterval(() => spawnUnicorn(), 1500);
+spawnUnicorn();
+setTimeout(() => spawnUnicorn(), 700);
+// Клик по любому месту экрана
+document.addEventListener('click', (e) => {
+if (!e.target.closest('button') && !modal.classList.contains('show')) {
+spawnPrankAndCandy(e.clientX, e.clientY);
+spawnUnicorn(e.clientY - 25);
+}
+});
